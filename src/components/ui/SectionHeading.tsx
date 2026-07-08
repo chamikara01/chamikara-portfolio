@@ -1,4 +1,5 @@
 import { Reveal } from "./Reveal";
+import { SplitText } from "./SplitText";
 import "./SectionHeading.css";
 
 /**
@@ -28,9 +29,9 @@ export function SectionHeading({
           </span>
         </div>
       </Reveal>
-      <Reveal delay={0.08}>
-        <h2 className="sh__title">{title}</h2>
-      </Reveal>
+      <SplitText as="h2" className="sh__title" stagger={0.05}>
+        {title}
+      </SplitText>
       {lead && (
         <Reveal delay={0.14}>
           <p className="sh__lead">{lead}</p>

@@ -1,5 +1,5 @@
 import { AnimatePresence } from "framer-motion";
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Preloader } from "./components/Preloader";
 import { Cursor } from "./components/Cursor";
 import { SmoothScroll } from "./components/SmoothScroll";
@@ -14,6 +14,11 @@ import { Projects } from "./components/Projects";
 import { Certifications } from "./components/Certifications";
 import { Journey } from "./components/Journey";
 import { Contact } from "./components/Contact";
+
+// global 3D field is non-essential chrome: split it out and mount after load
+const GlobalBackground = lazy(() =>
+  import("./components/GlobalBackground").then((m) => ({ default: m.GlobalBackground }))
+);
 
 export default function App() {
   const [loading, setLoading] = useState(true);
@@ -37,9 +42,15 @@ export default function App() {
         {loading && <Preloader key="pre" onComplete={() => setLoading(false)} />}
       </AnimatePresence>
 
+      {!loading && (
+        <Suspense fallback={null}>
+          <GlobalBackground />
+        </Suspense>
+      )}
+
       <Navbar />
       <main>
-        <Hero />
+        <Hero ready={!loading} />
         <Testing101 />
         <About />
         <Experience />

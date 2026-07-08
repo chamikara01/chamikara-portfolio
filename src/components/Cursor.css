@@ -6,35 +6,36 @@
   pointer-events: none;
   z-index: 9999;
   translate: -50% -50%;
+  /* invert against whatever is beneath for a premium, always-legible cursor */
+  mix-blend-mode: difference;
 }
 
 .cursor-dot {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: var(--pass);
-  box-shadow: 0 0 12px var(--pass-glow);
+  background: #f8fafc;
 }
 
 .cursor-ring {
-  width: 34px;
-  height: 34px;
-  border: 1px solid rgba(37, 99, 235, 0.55);
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(248, 250, 252, 0.75);
   border-radius: 50%;
   display: grid;
   place-items: center;
   transition:
-    width 0.32s var(--ease-out),
-    height 0.32s var(--ease-out),
-    background 0.32s var(--ease-out),
-    border-color 0.32s var(--ease-out),
-    border-radius 0.32s var(--ease-out);
+    width 0.4s var(--ease-out),
+    height 0.4s var(--ease-out),
+    background 0.4s var(--ease-out),
+    border-color 0.4s var(--ease-out),
+    border-radius 0.4s var(--ease-out);
 }
 
 /* target crosshair ticks */
 .cursor-ring__tick {
   position: absolute;
-  background: rgba(37, 99, 235, 0.6);
+  background: rgba(248, 250, 252, 0.7);
   transition: opacity 0.25s var(--ease-out);
 }
 .cursor-ring__tick--t,
@@ -66,10 +67,10 @@
 
 /* hover an interactive element */
 .cursor-ring.is-active {
-  width: 58px;
-  height: 58px;
-  background: rgba(37, 99, 235, 0.1);
-  border-color: rgba(37, 99, 235, 0.8);
+  width: 64px;
+  height: 64px;
+  background: rgba(248, 250, 252, 0.12);
+  border-color: rgba(248, 250, 252, 0.95);
 }
 .cursor-ring.is-active .cursor-ring__tick {
   opacity: 0;
@@ -82,6 +83,8 @@
   border-radius: 999px;
   background: var(--pass);
   border-color: var(--pass);
+  /* label must stay readable, so opt out of the difference blend here */
+  mix-blend-mode: normal;
 }
 .cursor-ring.has-label .cursor-ring__tick {
   opacity: 0;

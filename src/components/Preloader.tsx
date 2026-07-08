@@ -6,7 +6,7 @@ import "./Preloader.css";
 
 /**
  * The signature moment: on load, the site "runs Chamikara's test suite."
- * Each spec prints a green check, the summary reports all passing, and the
+ * Each spec prints a blue check, the summary reports all passing, and the
  * overlay wipes away to reveal the page. Under reduced motion it resolves
  * near-instantly with no theatrics.
  */
@@ -48,11 +48,10 @@ export function Preloader({ onComplete }: { onComplete: () => void }) {
   return (
     <motion.div
       className="pre"
-      initial={{ opacity: 1 }}
+      initial={{ clipPath: "inset(0 0 0% 0)" }}
       exit={{
-        opacity: 0,
-        filter: "blur(6px)",
-        transition: { duration: 0.5, ease: [0.65, 0, 0.35, 1] },
+        clipPath: "inset(0 0 100% 0)",
+        transition: { duration: 0.9, ease: [0.76, 0, 0.24, 1] },
       }}
     >
       <div className="pre__scan" aria-hidden />

@@ -11,11 +11,13 @@ export function SmoothScroll() {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) return;
 
+    // lerp-based smoothing reads as continuous and frame-rate independent -
+    // the "buttery" feel studio sites use, rather than per-gesture easing.
     const lenis = new Lenis({
-      duration: 1.1,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: 0.085,
+      wheelMultiplier: 0.9,
       smoothWheel: true,
-      touchMultiplier: 1.4,
+      touchMultiplier: 1.3,
     });
 
     let raf = 0;
@@ -36,7 +38,7 @@ export function SmoothScroll() {
       const el = document.querySelector(id);
       if (!el) return;
       e.preventDefault();
-      lenis.scrollTo(el as HTMLElement, { offset: -70, duration: 1.3 });
+      lenis.scrollTo(el as HTMLElement, { offset: -70, duration: 1.5 });
     };
     document.addEventListener("click", onClick);
 

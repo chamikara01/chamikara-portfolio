@@ -1,5 +1,5 @@
 .sh {
-  max-width: 640px;
+  max-width: 720px;
   margin-bottom: clamp(2.5rem, 6vw, 4.5rem);
 }
 .sh--center {
@@ -28,14 +28,14 @@
 .sh__title {
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: clamp(2.1rem, 5.4vw, 3.6rem);
-  line-height: 1.03;
-  letter-spacing: -0.025em;
+  font-size: clamp(2.4rem, 6.2vw, 4.7rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
   margin-top: 1rem;
 }
 .sh__title em {
   font-style: normal;
-  color: var(--pass);
+  color: var(--pass-bright);
 }
 
 .sh__lead {

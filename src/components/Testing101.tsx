@@ -10,6 +10,7 @@ import { ArrowUpRight } from "lucide-react";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { brand } from "../data/content";
 import { checkPath, logoViewBox, shieldPath } from "../data/logoPaths";
+import { SplitText } from "./ui/SplitText";
 import "./Testing101.css";
 
 const Logo3D = lazy(() => import("./Logo3D").then((m) => ({ default: m.Logo3D })));
@@ -138,9 +139,9 @@ export function Testing101() {
           viewport={{ once: true, amount: 0.6 }}
           transition={{ duration: 0.7, delay: 0.1 }}
         >
-          <h2 className="t101__name">
+          <SplitText as="h2" className="t101__name" stagger={0.06}>
             Testing<span className="t101__name-accent"> 101</span>
-          </h2>
+          </SplitText>
           <p className="t101__tagline">{brand.tagline}</p>
           <a className="btn btn--primary t101__cta" href={brand.href} target="_blank" rel="noreferrer" data-cursor="follow">
             {brand.cta}

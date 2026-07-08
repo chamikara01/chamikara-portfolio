@@ -1,0 +1,17 @@
+/* .splt keeps the tag's natural display (h2/p stay block, span stays inline) */
+/* each word clips its riser; padding/margin keeps descenders (g, y, p) intact */
+.splt__w {
+  display: inline-flex;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+.splt__i {
+  display: inline-block;
+  will-change: transform;
+}
+.splt__sp {
+  display: inline-block;
+  white-space: pre;
+}

@@ -33,8 +33,8 @@
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: clamp(2rem, 5vw, 5rem);
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: clamp(2rem, 5vw, 5.5rem);
   align-items: center;
 }
 
@@ -59,19 +59,17 @@
 .hero__title {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: clamp(3.2rem, 11vw, 8.2rem);
-  line-height: 0.92;
-  letter-spacing: -0.04em;
-  margin: 1.2rem 0 0;
+  font-size: clamp(3.4rem, 12vw, 9.2rem);
+  line-height: 0.86;
+  letter-spacing: -0.045em;
+  margin: 1.4rem 0 0;
 }
 .hero__line {
   display: block;
 }
 .hero__line--accent {
-  background: linear-gradient(100deg, var(--pass), #93C5FD 60%, var(--pass-deep));
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--pass-bright);
+  text-shadow: 0 0 44px rgba(37, 99, 235, 0.35);
 }
 
 .hero__tagline {

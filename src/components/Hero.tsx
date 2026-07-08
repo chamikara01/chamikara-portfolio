@@ -3,6 +3,7 @@ import { lazy, Suspense, useRef } from "react";
 import { ArrowUpRight, Mail } from "lucide-react";
 import { profile, testSuite } from "../data/content";
 import { Magnetic } from "./ui/Magnetic";
+import { SplitText } from "./ui/SplitText";
 import "./Hero.css";
 
 // three.js is heavy - split it into its own chunk so it never blocks first paint
@@ -12,14 +13,14 @@ const Scene3D = lazy(() =>
 
 const container = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.09, delayChildren: 0.15 } },
+  show: { transition: { staggerChildren: 0.1, delayChildren: 0.45 } },
 };
 const item = {
-  hidden: { opacity: 0, y: 30 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.85, ease: [0.16, 1, 0.3, 1] } },
+  hidden: { opacity: 0, y: 26 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] } },
 };
 
-export function Hero() {
+export function Hero({ ready = true }: { ready?: boolean }) {
   const ref = useRef<HTMLElement>(null);
   // Keep only one WebGL context alive at a time: drop the hero scene once the
   // hero leaves the viewport so the Testing 101 canvas has the GPU to itself.
@@ -50,7 +51,7 @@ export function Hero() {
           style={{ y: copyY }}
           variants={container}
           initial="hidden"
-          animate="show"
+          animate={ready ? "show" : "hidden"}
         >
           <motion.div className="hero__eyebrow mono" variants={item}>
             <span className="hero__ping" />
@@ -58,12 +59,16 @@ export function Hero() {
           </motion.div>
 
           <h1 className="hero__title">
-            <motion.span className="hero__line" variants={item}>
-              Chamikara
-            </motion.span>
-            <motion.span className="hero__line hero__line--accent" variants={item}>
-              Bandara
-            </motion.span>
+            <span className="hero__line">
+              <SplitText as="span" start={ready} stagger={0.06}>
+                Chamikara
+              </SplitText>
+            </span>
+            <span className="hero__line hero__line--accent">
+              <SplitText as="span" start={ready} stagger={0.06}>
+                Bandara
+              </SplitText>
+            </span>
           </h1>
 
           <motion.p className="hero__tagline" variants={item}>
@@ -102,8 +107,8 @@ export function Hero() {
           className="hero__portrait"
           style={{ y: portraitY }}
           initial={{ opacity: 0, scale: 0.92, filter: "blur(10px)" }}
-          animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-          transition={{ duration: 1.1, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
+          animate={ready ? { opacity: 1, scale: 1, filter: "blur(0px)" } : {}}
+          transition={{ duration: 1.3, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
         >
           <div className="portrait">
             <div className="portrait__frame">

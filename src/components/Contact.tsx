@@ -8,6 +8,7 @@ import {
   Phone,
 } from "lucide-react";
 import { Reveal } from "./ui/Reveal";
+import { SplitText } from "./ui/SplitText";
 import { Magnetic } from "./ui/Magnetic";
 import { profile } from "../data/content";
 import "./Contact.css";
@@ -22,13 +23,11 @@ export function Contact() {
           </p>
         </Reveal>
 
-        <Reveal delay={0.06}>
-          <h2 className="contact__title">
-            The last test:
-            <br />
-            <em>let's talk.</em>
-          </h2>
-        </Reveal>
+        <SplitText as="h2" className="contact__title" stagger={0.05} amount={0.5}>
+          The last test:
+          <br />
+          <em>let's talk.</em>
+        </SplitText>
 
         <Reveal delay={0.12}>
           <p className="contact__lead">

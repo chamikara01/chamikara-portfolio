@@ -12,8 +12,8 @@ function Core({ paused }: { paused: boolean }) {
     const g = group.current;
     if (!g) return;
     if (!paused) {
-      g.rotation.y += delta * 0.16;
-      g.rotation.x += delta * 0.05;
+      g.rotation.y += delta * 0.1;
+      g.rotation.x += delta * 0.03;
     }
     // ease the whole group toward the pointer for a subtle parallax tilt
     g.position.x += (pointer.x * 0.4 - g.position.x) * 0.05;
@@ -51,7 +51,7 @@ function Core({ paused }: { paused: boolean }) {
 }
 
 /** Ambient dust of points drifting through the scene. */
-function Particles({ count = 900, paused }: { count?: number; paused: boolean }) {
+function Particles({ count = 700, paused }: { count?: number; paused: boolean }) {
   const ref = useRef<THREE.Points>(null);
   const positions = useMemo(() => {
     const arr = new Float32Array(count * 3);
@@ -67,7 +67,7 @@ function Particles({ count = 900, paused }: { count?: number; paused: boolean })
   }, [count]);
 
   useFrame((_, delta) => {
-    if (ref.current && !paused) ref.current.rotation.y += delta * 0.02;
+    if (ref.current && !paused) ref.current.rotation.y += delta * 0.014;
   });
 
   return (

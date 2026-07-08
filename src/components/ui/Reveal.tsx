@@ -4,10 +4,10 @@ import type { ReactNode } from "react";
 type Direction = "up" | "down" | "left" | "right" | "none";
 
 const offset: Record<Direction, { x: number; y: number }> = {
-  up: { x: 0, y: 34 },
-  down: { x: 0, y: -34 },
-  left: { x: 40, y: 0 },
-  right: { x: -40, y: 0 },
+  up: { x: 0, y: 42 },
+  down: { x: 0, y: -42 },
+  left: { x: 48, y: 0 },
+  right: { x: -48, y: 0 },
   none: { x: 0, y: 0 },
 };
 
@@ -41,7 +41,7 @@ export function Reveal({
       whileInView={{ opacity: 1, x: 0, y: 0 }}
       viewport={{ once: true, amount }}
       transition={{
-        duration: reduce ? 0.01 : 0.75,
+        duration: reduce ? 0.01 : 0.95,
         delay: reduce ? 0 : delay,
         ease: [0.16, 1, 0.3, 1],
       }}
@@ -54,14 +54,14 @@ export function Reveal({
 /** Stagger container + item for lists that reveal one row at a time. */
 export const staggerParent: Variants = {
   hidden: {},
-  show: { transition: { staggerChildren: 0.09, delayChildren: 0.05 } },
+  show: { transition: { staggerChildren: 0.1, delayChildren: 0.05 } },
 };
 
 export const staggerChild: Variants = {
-  hidden: { opacity: 0, y: 28 },
+  hidden: { opacity: 0, y: 30 },
   show: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] },
+    transition: { duration: 0.85, ease: [0.16, 1, 0.3, 1] },
   },
 };

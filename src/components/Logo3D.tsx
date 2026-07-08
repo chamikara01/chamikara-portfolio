@@ -1,4 +1,5 @@
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { Environment, Lightformer } from "@react-three/drei";
 import { useMemo, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import * as THREE from "three";
@@ -84,8 +85,9 @@ function LogoMark({ paused }: { paused: boolean }) {
         <meshStandardMaterial
           ref={shieldMat}
           color="#2563EB"
-          metalness={0.55}
-          roughness={0.28}
+          metalness={0.72}
+          roughness={0.22}
+          envMapIntensity={0.85}
           emissive="#2563EB"
           emissiveIntensity={0.34}
         />
@@ -140,10 +142,17 @@ export function Logo3D() {
       camera={{ position: [0, 0, 6], fov: 40 }}
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
     >
-      <ambientLight intensity={0.7} />
-      <directionalLight position={[3, 5, 5]} intensity={2.2} color="#F8FAFC" />
-      <pointLight position={[-5, 2, 4]} intensity={45} color="#2563EB" />
-      <pointLight position={[4, -3, 3]} intensity={18} color="#93C5FD" />
+      <ambientLight intensity={0.55} />
+      <directionalLight position={[3, 5, 5]} intensity={2} color="#F8FAFC" />
+      <pointLight position={[-5, 2, 4]} intensity={42} color="#2563EB" />
+      <pointLight position={[4, -3, 3]} intensity={16} color="#93C5FD" />
+      {/* studio env built from light cards (no HDR file, works offline) for
+          gentle metallic reflections across the shield */}
+      <Environment resolution={256}>
+        <Lightformer intensity={2.4} color="#2563EB" position={[-4, 2, 3]} scale={[6, 6, 1]} />
+        <Lightformer intensity={1.6} color="#93C5FD" position={[4, -1, 2]} scale={[5, 5, 1]} />
+        <Lightformer intensity={1.1} color="#F8FAFC" position={[0, 4, -2]} scale={[9, 3, 1]} />
+      </Environment>
       <LogoMark paused={reduce} />
       <Dust paused={reduce} />
     </Canvas>
