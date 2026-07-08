@@ -1,0 +1,160 @@
+.exp__pipeline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0;
+  padding: 1.1rem 1.3rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, var(--surface), var(--bg-2));
+  overflow-x: auto;
+}
+.exp__stage {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+.exp__stage-node {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  border-radius: 50%;
+  color: var(--pass);
+  background: var(--pass-glow);
+  border: 1px solid rgba(37, 99, 235, 0.4);
+}
+.exp__stage-node.is-live {
+  color: var(--amber);
+  background: var(--amber-glow);
+  border-color: rgba(96, 165, 250, 0.5);
+  animation: expPulse 1.8s infinite;
+}
+@keyframes expPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(96, 165, 250, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(96, 165, 250, 0);
+  }
+}
+.exp__stage-label {
+  font-size: 0.68rem;
+  color: var(--text-dim);
+}
+.exp__stage-wire {
+  width: clamp(14px, 3vw, 42px);
+  height: 1px;
+  margin: 0 0.6rem;
+  background: linear-gradient(90deg, rgba(37, 99, 235, 0.5), rgba(37, 99, 235, 0.12));
+}
+
+.exp__card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, var(--surface), var(--bg-2));
+  padding: clamp(1.4rem, 3vw, 2.2rem);
+  position: relative;
+  overflow: hidden;
+}
+.exp__card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(180deg, var(--pass), transparent);
+}
+
+.exp__head {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-bottom: 1.3rem;
+  margin-bottom: 1.3rem;
+  border-bottom: 1px solid var(--line);
+}
+.exp__role {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.exp__company {
+  color: var(--pass);
+  font-size: 0.82rem;
+  margin-top: 0.35rem;
+}
+.exp__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+.exp__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+}
+.exp__status--running {
+  color: var(--amber);
+  background: var(--amber-glow);
+  border: 1px solid rgba(96, 165, 250, 0.3);
+}
+.exp__status--passing {
+  color: var(--pass);
+  background: var(--pass-glow);
+  border: 1px solid rgba(37, 99, 235, 0.3);
+}
+.exp__status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.exp__period {
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.exp__points {
+  list-style: none;
+  display: grid;
+  gap: 0.95rem;
+}
+.exp__point {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  color: var(--text-dim);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.exp__point-ok {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  border-radius: 6px;
+  color: var(--pass);
+  background: var(--pass-glow);
+}
+
+@media (max-width: 620px) {
+  .exp__meta {
+    align-items: flex-start;
+  }
+}

@@ -1,0 +1,165 @@
+.pre {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background:
+    radial-gradient(700px 500px at 50% 30%, rgba(37, 99, 235, 0.06), transparent 70%),
+    var(--bg);
+  overflow: hidden;
+}
+
+/* slow scanline drifting down the overlay */
+.pre__scan {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(37, 99, 235, 0.05) 50%,
+    transparent
+  );
+  height: 40%;
+  animation: preScan 2.4s var(--ease-io) infinite;
+}
+@keyframes preScan {
+  0% {
+    transform: translateY(-120%);
+  }
+  100% {
+    transform: translateY(320%);
+  }
+}
+
+.pre__win {
+  width: min(560px, 100%);
+  background: linear-gradient(180deg, var(--surface), var(--bg-2));
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow:
+    0 40px 120px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(37, 99, 235, 0.04);
+  overflow: hidden;
+}
+
+.pre__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.015);
+}
+.pre__dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+.pre__dot--r {
+  background: var(--muted);
+}
+.pre__dot--a {
+  background: var(--pass-bright);
+}
+.pre__dot--g {
+  background: var(--pass);
+}
+.pre__file {
+  margin-left: 0.4rem;
+  color: var(--text-dim);
+  font-size: 0.72rem;
+}
+.pre__pct {
+  margin-left: auto;
+  color: var(--pass);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.pre__body {
+  padding: 1.25rem 1.35rem 1.4rem;
+  font-size: 0.82rem;
+  line-height: 1.9;
+}
+.pre__cmd {
+  color: var(--text);
+}
+.pre__prompt {
+  color: var(--pass);
+  margin-right: 0.5rem;
+}
+.pre__meta {
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+}
+
+.pre__list {
+  list-style: none;
+}
+.pre__line {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pre__check {
+  display: inline-grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  flex: none;
+  border-radius: 5px;
+  background: var(--pass-glow);
+  color: var(--pass);
+}
+.pre__spec {
+  color: var(--text-dim);
+}
+.pre__desc {
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pre__ms {
+  color: var(--muted);
+  margin-left: auto;
+  padding-left: 0.5rem;
+}
+
+.pre__track {
+  margin-top: 1rem;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--line);
+  overflow: hidden;
+}
+.pre__fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--pass-deep), var(--pass));
+  box-shadow: 0 0 14px var(--pass-glow);
+}
+
+.pre__summary {
+  margin-top: 1rem;
+  color: var(--text-dim);
+}
+.pre__summary b {
+  color: var(--pass);
+}
+.pre__ready {
+  color: var(--pass);
+}
+
+@media (max-width: 480px) {
+  .pre__body {
+    font-size: 0.72rem;
+  }
+  .pre__ms {
+    display: none;
+  }
+}

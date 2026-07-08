@@ -1,0 +1,99 @@
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  translate: -50% -50%;
+}
+
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--pass);
+  box-shadow: 0 0 12px var(--pass-glow);
+}
+
+.cursor-ring {
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(37, 99, 235, 0.55);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  transition:
+    width 0.32s var(--ease-out),
+    height 0.32s var(--ease-out),
+    background 0.32s var(--ease-out),
+    border-color 0.32s var(--ease-out),
+    border-radius 0.32s var(--ease-out);
+}
+
+/* target crosshair ticks */
+.cursor-ring__tick {
+  position: absolute;
+  background: rgba(37, 99, 235, 0.6);
+  transition: opacity 0.25s var(--ease-out);
+}
+.cursor-ring__tick--t,
+.cursor-ring__tick--b {
+  width: 1px;
+  height: 5px;
+  left: 50%;
+  translate: -50% 0;
+}
+.cursor-ring__tick--l,
+.cursor-ring__tick--r {
+  height: 1px;
+  width: 5px;
+  top: 50%;
+  translate: 0 -50%;
+}
+.cursor-ring__tick--t {
+  top: -3px;
+}
+.cursor-ring__tick--b {
+  bottom: -3px;
+}
+.cursor-ring__tick--l {
+  left: -3px;
+}
+.cursor-ring__tick--r {
+  right: -3px;
+}
+
+/* hover an interactive element */
+.cursor-ring.is-active {
+  width: 58px;
+  height: 58px;
+  background: rgba(37, 99, 235, 0.1);
+  border-color: rgba(37, 99, 235, 0.8);
+}
+.cursor-ring.is-active .cursor-ring__tick {
+  opacity: 0;
+}
+.cursor-ring.has-label {
+  width: auto;
+  height: auto;
+  min-width: 58px;
+  padding: 0.5rem 0.85rem;
+  border-radius: 999px;
+  background: var(--pass);
+  border-color: var(--pass);
+}
+.cursor-ring.has-label .cursor-ring__tick {
+  opacity: 0;
+}
+.cursor-ring__label {
+  color: #F8FAFC;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+
+.cursor-ring.is-pressed {
+  scale: 0.78;
+}

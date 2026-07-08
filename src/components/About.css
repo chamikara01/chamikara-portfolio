@@ -1,0 +1,99 @@
+.about__grid {
+  display: grid;
+  grid-template-columns: 1.3fr 0.9fr;
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+.about__prose p {
+  color: var(--text-dim);
+  font-size: 1.06rem;
+  line-height: 1.75;
+  margin-bottom: 1.1rem;
+}
+.about__prose p:first-child {
+  color: var(--text);
+  font-size: 1.18rem;
+}
+
+.about__soft {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.8rem;
+}
+.about__soft-chip {
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  border: 1px solid var(--line);
+  padding: 0.45rem 0.8rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.015);
+  transition:
+    border-color 0.25s var(--ease-out),
+    color 0.25s var(--ease-out),
+    transform 0.25s var(--ease-out);
+}
+.about__soft-chip:hover {
+  border-color: rgba(37, 99, 235, 0.4);
+  color: var(--pass);
+  transform: translateY(-2px);
+}
+
+/* assert panel */
+.about__panel {
+  background: linear-gradient(180deg, var(--surface), var(--bg-2));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+.about__panel-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.8rem 1.1rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  background: rgba(255, 255, 255, 0.015);
+}
+.about__panel-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--pass);
+  box-shadow: 0 0 10px var(--pass-glow);
+}
+.about__facts {
+  list-style: none;
+  padding: 1.1rem 1.1rem 1.3rem;
+}
+.about__fact {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.55rem 0;
+  font-size: 0.82rem;
+}
+.about__fact-ok {
+  color: var(--pass);
+}
+.about__fact-k {
+  color: var(--muted);
+}
+.about__fact-dots {
+  flex: 1;
+  border-bottom: 1px dotted var(--line);
+  transform: translateY(-3px);
+}
+.about__fact-v {
+  color: var(--text);
+  text-align: right;
+}
+
+@media (max-width: 820px) {
+  .about__grid {
+    grid-template-columns: 1fr;
+  }
+}

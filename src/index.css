@@ -1,0 +1,304 @@
+/* =========================================================================
+   Chamikara Bandara - QA Engineer portfolio
+   Design system: "a passing test suite"
+   Dark slate base · electric-blue signature accent · light ink
+   Palette: #2563EB (blue) · #1E293B / #0F172A (slate) · #F8FAFC (light)
+   ========================================================================= */
+
+:root {
+  /* ---- surfaces (dark slate) ---- */
+  --bg: #0B1120; /* page */
+  --bg-2: #0F172A; /* deep sections */
+  --surface: #1E293B; /* cards, panels */
+  --surface-2: #273449; /* raised slate */
+  --line: #2C3B52;
+  --line-soft: #1B2740;
+
+  /* ---- ink ---- */
+  --text: #F8FAFC;
+  --text-dim: #94A3B8;
+  --muted: #64748B;
+
+  /* ---- accents ---- */
+  --pass: #2563EB; /* electric blue - the signature accent */
+  --pass-deep: #1D4ED8;
+  --pass-bright: #60A5FA;
+  --pass-glow: rgba(37, 99, 235, 0.18);
+  --amber: #60A5FA; /* "in-progress / learning" - a lighter blue, not amber */
+  --amber-glow: rgba(96, 165, 250, 0.14);
+  --fail: #ff6b5b; /* reserved, effectively unused */
+
+  /* ---- type ---- */
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, monospace;
+
+  /* ---- rhythm ---- */
+  --container: 1180px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --radius: 16px;
+  --radius-sm: 10px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+
+  color-scheme: dark;
+}
+
+/* ---------------------------------------------------------------- reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: auto; /* Lenis owns scrolling */
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  min-height: 100vh;
+  /* ambient depth: faint radial pools of light + a hairline grid */
+  background-image:
+    radial-gradient(1100px 620px at 78% -8%, rgba(37, 99, 235, 0.07), transparent 60%),
+    radial-gradient(900px 560px at 8% 18%, rgba(37, 99, 235, 0.05), transparent 55%),
+    linear-gradient(var(--bg), var(--bg));
+  background-attachment: fixed;
+}
+
+/* faint engineering grid, fixed behind everything */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 100% 70% at 50% 30%, #000 20%, transparent 85%);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+}
+
+::selection {
+  background: var(--pass);
+  color: #F8FAFC;
+}
+
+/* ---------------------------------------------------------- scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 20px;
+  border: 3px solid var(--bg);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2b3849;
+}
+
+/* ------------------------------------------------------------ layout */
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  position: relative;
+  padding-block: clamp(5rem, 12vw, 9rem);
+}
+
+/* ---------------------------------------------------- shared type util */
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--pass);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 26px;
+  height: 1px;
+  background: var(--pass);
+  opacity: 0.6;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  margin-top: 1rem;
+}
+
+.section-title em {
+  font-style: normal;
+  color: var(--pass);
+}
+
+.section-lead {
+  color: var(--text-dim);
+  max-width: 46ch;
+  margin-top: 1.1rem;
+  font-size: 1.02rem;
+}
+
+/* small "describe(...)" style label the sections share */
+.describe {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.describe b {
+  color: var(--text-dim);
+  font-weight: 500;
+}
+
+/* pass badge reused in many places */
+.pass-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--pass);
+  background: var(--pass-glow);
+  border: 1px solid rgba(37, 99, 235, 0.25);
+  padding: 0.28rem 0.6rem;
+  border-radius: 999px;
+}
+
+.card {
+  background: linear-gradient(180deg, var(--surface), var(--bg-2));
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+/* ------------------------------------------------------------- buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  padding: 0.9rem 1.35rem;
+  border-radius: 999px;
+  transition:
+    transform 0.25s var(--ease-out),
+    background 0.28s var(--ease-out),
+    border-color 0.28s var(--ease-out),
+    box-shadow 0.28s var(--ease-out),
+    color 0.28s var(--ease-out);
+}
+.btn--primary {
+  color: #F8FAFC;
+  background: linear-gradient(135deg, var(--pass), var(--pass-deep));
+  box-shadow: 0 12px 34px rgba(37, 99, 235, 0.24);
+}
+.btn--primary:hover {
+  box-shadow: 0 16px 44px rgba(37, 99, 235, 0.38);
+}
+.btn--ghost {
+  color: var(--text);
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.02);
+}
+.btn--ghost:hover {
+  border-color: rgba(37, 99, 235, 0.5);
+  color: var(--pass);
+}
+
+/* --------------------------------------------------------- custom cursor */
+@media (pointer: fine) {
+  body.cursor-live,
+  body.cursor-live * {
+    cursor: none;
+  }
+}
+
+/* --------------------------------------------------- reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* keyboard focus - never hidden */
+:focus-visible {
+  outline: 2px solid var(--pass);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* top-of-page scroll/coverage progress bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 950;
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, var(--pass-deep), var(--pass), #93C5FD);
+  box-shadow: 0 0 12px var(--pass-glow);
+}
