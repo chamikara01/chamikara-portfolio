@@ -65,7 +65,31 @@
   pointer-events: none;
 }
 
-/* lite / reduced-motion fallback */
+/* lightweight animated logo for phones (SVG draw + float + glow) */
+.t101__logo2d {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(62%, 260px);
+}
+.t101__logo2d-svg {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0 30px rgba(37, 99, 235, 0.5));
+}
+.t101__logo2d-glow {
+  position: absolute;
+  width: 132%;
+  height: 132%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.42), transparent 70%);
+  filter: blur(26px);
+  pointer-events: none;
+}
+
+/* reduced-motion static fallback */
 .t101__static {
   width: min(72%, 420px);
   height: auto;

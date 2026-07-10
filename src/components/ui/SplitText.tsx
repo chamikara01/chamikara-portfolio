@@ -2,6 +2,7 @@ import { motion, useReducedMotion, type Variants } from "framer-motion";
 import {
   Children,
   createElement,
+  Fragment,
   isValidElement,
   type ElementType,
   type ReactNode,
@@ -43,6 +44,12 @@ function collect(
       return;
     }
     const props = node.props as { className?: string; children?: ReactNode };
+    // Fragments carry no styling and can't take props - pass through the
+    // current wrapper untouched (avoids `className` on React.Fragment).
+    if (node.type === Fragment) {
+      collect(props.children, acc, wrap);
+      return;
+    }
     collect(props.children, acc, { type: node.type as ElementType, className: props.className });
     return;
   }

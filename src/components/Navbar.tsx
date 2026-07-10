@@ -1,5 +1,7 @@
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
+import { Github, Linkedin, X } from "lucide-react";
 import { brand, profile } from "../data/content";
 import "./Navbar.css";
 
@@ -13,6 +15,7 @@ const links = [
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -21,9 +24,22 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // lock body scroll while the mobile menu is open + close on Escape
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
   return (
+    <>
     <motion.header
-      className={`nav ${scrolled ? "is-scrolled" : ""}`}
+      className={`nav ${scrolled || open ? "is-scrolled" : ""} ${open ? "is-menu" : ""}`}
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
@@ -36,6 +52,7 @@ export function Navbar() {
           whileHover="hover"
           initial="rest"
           animate="rest"
+          onClick={() => setOpen(false)}
         >
           <motion.span
             className="nav__brand-mark"
@@ -81,7 +98,95 @@ export function Navbar() {
             Résumé
           </a>
         </div>
+
+        {/* mobile hamburger (hidden on desktop via CSS) */}
+        <button
+          className={`nav__burger ${open ? "is-open" : ""}`}
+          onClick={() => setOpen((v) => !v)}
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
       </div>
     </motion.header>
+
+    {/* mobile menu overlay - portaled to body so it escapes the header's
+        transform (a transformed ancestor would trap position:fixed) */}
+    {createPortal(
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            className="nav__menu"
+            initial={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }}
+            animate={{ opacity: 1, clipPath: "inset(0 0 0% 0)" }}
+            exit={{ opacity: 0, clipPath: "inset(0 0 100% 0)" }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <div className="nav__menu-top">
+              <span className="nav__menu-brand">
+                <img src={brand.icon} alt={brand.name} width={22} height={22} draggable={false} />
+                <span className="mono">
+                  chamikara<span className="nav__brand-dim">.spec</span>
+                </span>
+              </span>
+              <button className="nav__menu-close" onClick={() => setOpen(false)} aria-label="Close menu">
+                <X size={20} strokeWidth={2} />
+              </button>
+            </div>
+
+            <nav className="nav__menu-links" aria-label="Mobile">
+              {links.map((l, i) => (
+                <motion.a
+                  key={l.href}
+                  href={l.href}
+                  className="nav__menu-link"
+                  onClick={() => setOpen(false)}
+                  initial={{ opacity: 0, y: 26 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.14 + i * 0.06, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  <span className="nav__menu-idx mono">0{i + 1}</span>
+                  {l.label}
+                </motion.a>
+              ))}
+            </nav>
+
+            <motion.div
+              className="nav__menu-foot"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.46, duration: 0.5 }}
+            >
+              <span className="nav__status mono">
+                <span className="nav__pulse" />
+                all systems passing
+              </span>
+              <div className="nav__menu-actions">
+                <a href={profile.linkedin} target="_blank" rel="noreferrer" className="nav__menu-social" aria-label="LinkedIn">
+                  <Linkedin size={18} />
+                </a>
+                <a href={profile.github} target="_blank" rel="noreferrer" className="nav__menu-social" aria-label="GitHub">
+                  <Github size={18} />
+                </a>
+                <a
+                  href={profile.resume}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="nav__cta mono"
+                  onClick={() => setOpen(false)}
+                >
+                  Résumé
+                </a>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>,
+      document.body
+    )}
+    </>
   );
 }
