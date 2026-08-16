@@ -25,10 +25,33 @@
   border-radius: var(--radius);
   background: linear-gradient(180deg, var(--surface), var(--bg-2));
   overflow: hidden;
-  transition: border-color 0.35s var(--ease-out);
+  transition:
+    border-color 0.35s var(--ease-out),
+    box-shadow 0.35s var(--ease-out);
 }
 .proj:hover .proj__inner {
   border-color: rgba(37, 99, 235, 0.35);
+  box-shadow:
+    0 22px 60px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(37, 99, 235, 0.08);
+}
+/* hairline of light along the top edge - reads as a lit surface, not a flat box */
+.proj__inner::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(96, 165, 250, 0.45),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-out);
+}
+.proj:hover .proj__inner::after {
+  opacity: 1;
 }
 /* featured = accent only, same size as the rest */
 .proj--featured .proj__inner {
@@ -61,7 +84,7 @@
 }
 .proj__idx {
   font-size: 0.72rem;
-  color: var(--pass);
+  color: var(--pass-text);
   font-weight: 700;
 }
 .proj__tags {
@@ -113,6 +136,38 @@
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+/* featured cards trade the long paragraph for scannable highlights */
+.proj--featured .proj__blurb {
+  -webkit-line-clamp: 3;
+  color: var(--text);
+}
+
+.proj__highlights {
+  list-style: none;
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line-soft);
+}
+.proj__highlights li {
+  position: relative;
+  padding-left: 1.05rem;
+  color: var(--text-dim);
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+.proj__highlights li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--pass);
+  box-shadow: 0 0 8px var(--pass-glow);
+}
 
 .proj__foot {
   display: flex;
@@ -134,6 +189,12 @@
   padding: 0.3rem 0.55rem;
   border-radius: 7px;
 }
+.proj__chip--more {
+  color: var(--muted);
+  background: transparent;
+  border-style: dashed;
+}
+
 .proj__go {
   display: grid;
   place-items: center;

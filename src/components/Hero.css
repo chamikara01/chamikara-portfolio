@@ -111,10 +111,10 @@
   color: var(--text-dim);
 }
 .hero__assert-v {
-  color: var(--pass);
+  color: var(--pass-text);
 }
 .hero__assert-pass {
-  color: var(--pass);
+  color: var(--pass-text);
   background: var(--pass-glow);
   border: 1px solid rgba(37, 99, 235, 0.25);
   padding: 0.25rem 0.6rem;
@@ -197,7 +197,7 @@
   color: var(--muted);
 }
 .portrait__ok {
-  color: var(--pass);
+  color: var(--pass-text);
 }
 
 .portrait__chip {
@@ -214,7 +214,7 @@
 .portrait__chip--0 {
   top: 8%;
   left: -14%;
-  color: var(--pass);
+  color: var(--pass-text);
   border-color: rgba(37, 99, 235, 0.3);
 }
 .portrait__chip--1 {
@@ -228,7 +228,7 @@
 .portrait__chip--3 {
   bottom: 6%;
   right: -8%;
-  color: var(--pass);
+  color: var(--pass-text);
   border-color: rgba(37, 99, 235, 0.3);
 }
 

@@ -26,7 +26,7 @@ export function Experience() {
               Where I <em>run the pipeline</em>
             </>
           }
-          lead="Hands-on quality assurance inside a working product team - automation, manual testing, and defect tracking end to end."
+          lead="Hands-on quality assurance inside a working product team - automation, manual testing, and defect tracking end to end. Started as a QA intern; now a junior developer on the QA side."
         />
 
         {/* CI-style stage strip */}
@@ -46,7 +46,7 @@ export function Experience() {
           <Reveal key={job.company} className="exp__card" direction="up">
             <div className="exp__head">
               <div className="exp__title-wrap">
-                <h3 className="exp__role">{job.role}</h3>
+                <h3 className="exp__role">{job.roles[0].title}</h3>
                 <p className="exp__company mono">
                   @ {job.company} · {job.location}
                 </p>
@@ -56,9 +56,27 @@ export function Experience() {
                   <span className="exp__status-dot" />
                   {job.status}
                 </span>
-                <span className="exp__period mono">{job.period}</span>
+                <span className="exp__period mono">{job.roles[0].period}</span>
               </div>
             </div>
+
+            {/* promotion track: every title held at this company, newest first */}
+            {job.roles.length > 1 && (
+              <ol className="exp__track">
+                {job.roles.map((r) => (
+                  <li
+                    key={r.title}
+                    className={`exp__track-row ${r.current ? "is-current" : ""}`}
+                  >
+                    <span className="exp__track-node" aria-hidden />
+                    <span className="exp__track-title">{r.title}</span>
+                    {r.current && <span className="exp__track-flag mono">current</span>}
+                    <span className="exp__track-rule" aria-hidden />
+                    <span className="exp__track-period mono">{r.period}</span>
+                  </li>
+                ))}
+              </ol>
+            )}
 
             <motion.ul
               className="exp__points"

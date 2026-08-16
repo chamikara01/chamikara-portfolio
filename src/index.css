@@ -14,15 +14,21 @@
   --line: #2C3B52;
   --line-soft: #1B2740;
 
-  /* ---- ink ---- */
+  /* ---- ink ----
+     Every value below clears WCAG AA (4.5:1) against --bg:
+     text 17.5:1 · text-dim 7.4:1 · muted 5.6:1 */
   --text: #F8FAFC;
   --text-dim: #94A3B8;
-  --muted: #64748B;
+  --muted: #7C8CA5;
 
-  /* ---- accents ---- */
+  /* ---- accents ----
+     --pass paints (fills, borders, gradients, glows); --pass-text writes.
+     #2563EB is only 3.7:1 on the dark base, so accent *type* uses the
+     lighter #60A5FA (7.4:1) instead. Never set `color` to --pass. */
   --pass: #2563EB; /* electric blue - the signature accent */
   --pass-deep: #1D4ED8;
   --pass-bright: #60A5FA;
+  --pass-text: #60A5FA;
   --pass-glow: rgba(37, 99, 235, 0.18);
   --amber: #60A5FA; /* "in-progress / learning" - a lighter blue, not amber */
   --amber-glow: rgba(96, 165, 250, 0.14);
@@ -187,6 +193,27 @@ main {
 .section {
   position: relative;
   padding-block: clamp(5rem, 12vw, 9rem);
+  /* Horizontal reveals (<Reveal direction="left">) park their target 48px
+     off-axis until it scrolls into view. Un-triggered ones widened the
+     document and the page scrolled sideways ~28px on a 375px screen.
+     `clip` rather than `hidden`: it never creates a scroll container, so
+     sticky positioning and the scroll-linked parallax keep working. */
+  overflow-x: clip;
+}
+
+/* The fixed navbar overlaps anchor targets. Lenis applies its own -70px
+   offset, but it is disabled under reduced motion - so the native jump needs
+   this or the section heading lands behind the header. */
+section[id] {
+  scroll-margin-top: 84px;
+}
+
+/* clickable things look clickable (the custom cursor's `cursor: none` still
+   wins on fine pointers - higher specificity - so these never conflict) */
+a[href],
+button,
+[role="button"] {
+  cursor: pointer;
 }
 
 /* ---------------------------------------------------- shared type util */
@@ -205,7 +232,7 @@ main {
   font-size: 0.72rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--pass);
+  color: var(--pass-text);
 }
 
 .eyebrow::before {
@@ -227,7 +254,7 @@ main {
 
 .section-title em {
   font-style: normal;
-  color: var(--pass);
+  color: var(--pass-text);
 }
 
 .section-lead {
@@ -257,7 +284,7 @@ main {
   font-size: 0.68rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--pass);
+  color: var(--pass-text);
   background: var(--pass-glow);
   border: 1px solid rgba(37, 99, 235, 0.25);
   padding: 0.28rem 0.6rem;
@@ -303,7 +330,7 @@ main {
 }
 .btn--ghost:hover {
   border-color: rgba(37, 99, 235, 0.5);
-  color: var(--pass);
+  color: var(--pass-text);
 }
 
 /* --------------------------------------------------------- custom cursor */

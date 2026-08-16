@@ -10,7 +10,7 @@
   gap: 0.5rem;
   font-size: 0.72rem;
   letter-spacing: 0.14em;
-  color: var(--pass);
+  color: var(--pass-text);
   margin-bottom: 1.8rem;
 }
 
@@ -102,7 +102,7 @@
 }
 .jl__org {
   font-size: 0.72rem;
-  color: var(--pass);
+  color: var(--pass-text);
   margin-top: 0.2rem;
 }
 .jl__period {
@@ -126,12 +126,65 @@
   content: "›";
   position: absolute;
   left: 0;
-  color: var(--pass);
+  color: var(--pass-text);
+}
+
+/* ------------------------------------------------------------ references */
+.journey__refs {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+  padding-top: clamp(2rem, 5vw, 3rem);
+  border-top: 1px solid var(--line-soft);
+}
+.jr {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  align-items: start;
+}
+.jr__card {
+  position: relative;
+  padding: 1.2rem 1.35rem;
+  border: 1px solid var(--line);
+  border-left: 2px solid rgba(37, 99, 235, 0.45);
+  border-radius: var(--radius-sm);
+  background: linear-gradient(180deg, var(--surface), var(--bg-2));
+  transition: border-color 0.3s var(--ease-out);
+}
+.jr__card:hover {
+  border-color: rgba(37, 99, 235, 0.35);
+  border-left-color: var(--pass);
+}
+.jr__name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+.jr__title {
+  color: var(--text-dim);
+  font-size: 0.88rem;
+  margin-top: 0.2rem;
+}
+.jr__org {
+  color: var(--muted);
+  font-size: 0.66rem;
+  margin-top: 0.5rem;
+  line-height: 1.5;
+}
+.jr__note {
+  grid-column: 1 / -1;
+  font-size: 0.66rem;
+  color: var(--muted);
+  letter-spacing: 0.06em;
 }
 
 @media (max-width: 820px) {
   .journey__grid {
     grid-template-columns: 1fr;
     gap: 3rem;
+  }
+}
+@media (max-width: 560px) {
+  .jr {
+    grid-template-columns: 1fr;
   }
 }

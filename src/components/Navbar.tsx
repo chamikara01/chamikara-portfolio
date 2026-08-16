@@ -16,12 +16,36 @@ const links = [
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState<string>("");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // highlight the section currently occupying the middle of the viewport, so
+  // the nav always answers "where am I?" during a long scroll
+  useEffect(() => {
+    const sections = links
+      .map((l) => document.querySelector<HTMLElement>(l.href))
+      .filter((el): el is HTMLElement => el !== null);
+    if (!sections.length) return;
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        const hit = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (hit) setActive(`#${hit.target.id}`);
+      },
+      // a band across the middle of the screen: only the section the reader is
+      // actually looking at can win
+      { rootMargin: "-45% 0px -45% 0px", threshold: 0 }
+    );
+    sections.forEach((s) => io.observe(s));
+    return () => io.disconnect();
   }, []);
 
   // lock body scroll while the mobile menu is open + close on Escape
@@ -77,8 +101,21 @@ export function Navbar() {
 
         <nav className="nav__links" aria-label="Primary">
           {links.map((l) => (
-            <a key={l.href} href={l.href} className="nav__link mono" data-cursor="go">
+            <a
+              key={l.href}
+              href={l.href}
+              className={`nav__link mono ${active === l.href ? "is-active" : ""}`}
+              aria-current={active === l.href ? "true" : undefined}
+              data-cursor="go"
+            >
               {l.label}
+              {active === l.href && (
+                <motion.span
+                  className="nav__link-underline"
+                  layoutId="nav-underline"
+                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                />
+              )}
             </a>
           ))}
         </nav>

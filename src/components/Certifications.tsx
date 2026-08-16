@@ -35,7 +35,7 @@ export function Certifications() {
               Verified <em>credentials</em>
             </>
           }
-          lead="Certifications across testing, cloud, and AI, led by the industry-standard tester qualification."
+          lead="Six certifications across testing, cloud, and AI - led by the ISTQB Foundation Level, the industry-standard tester qualification."
         />
 
         {/* Featured / hero certification: ISTQB CTFL */}
@@ -55,7 +55,7 @@ export function Certifications() {
 
             <div className="cert-hero__body">
               <span className="cert-hero__flag mono">
-                <span className="cert-hero__flag-dot" /> featured certification
+                <span className="cert-hero__flag-dot" /> certified · {featuredCert.date}
               </span>
               <h3 className="cert-hero__title">{featuredCert.title}</h3>
               <p className="cert-hero__level mono">

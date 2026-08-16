@@ -29,15 +29,29 @@ function ProjectCard({ p, n }: { p: (typeof projects)[number]; n: string }) {
         <div className="proj__body">
           <h3 className="proj__title">{p.title}</h3>
           <p className="proj__blurb">{p.blurb}</p>
+          {p.highlights && (
+            <ul className="proj__highlights">
+              {p.highlights.map((h) => (
+                <li key={h}>{h}</li>
+              ))}
+            </ul>
+          )}
         </div>
 
         <div className="proj__foot">
+          {/* cap the visible chips so long stacks don't wrap into a ragged
+              third row - the remainder is counted instead */}
           <ul className="proj__stack">
-            {p.stack.map((s) => (
+            {p.stack.slice(0, 4).map((s) => (
               <li key={s} className="proj__chip mono">
                 {s}
               </li>
             ))}
+            {p.stack.length > 4 && (
+              <li className="proj__chip proj__chip--more mono">
+                +{p.stack.length - 4}
+              </li>
+            )}
           </ul>
           <span className="proj__go" aria-hidden>
             <ArrowUpRight size={18} strokeWidth={2.2} />
@@ -67,7 +81,7 @@ export function Projects() {
               Things I've <em>shipped</em> & tested
             </>
           }
-          lead="Six full-stack and mobile products, built end to end, then hardened with automated and manual testing."
+          lead="Eight full-stack, mobile, and automation products, built end to end, then hardened with automated and manual testing."
         />
 
         <div className="projects__grid">

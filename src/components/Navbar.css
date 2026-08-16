@@ -85,6 +85,24 @@
   transform-origin: left;
   transition: transform 0.3s var(--ease-out);
 }
+/* active section: a single underline that slides between links (shared
+   layoutId), so the hover rule below stands down while it is showing */
+.nav__link.is-active {
+  color: var(--text);
+}
+.nav__link.is-active::after {
+  display: none;
+}
+.nav__link-underline {
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 1px;
+  background: var(--pass-bright);
+  box-shadow: 0 0 8px var(--pass-glow);
+}
+
 .nav__link:hover {
   color: var(--text);
 }
@@ -129,7 +147,7 @@
 .nav__cta {
   font-size: 0.72rem;
   letter-spacing: 0.08em;
-  color: var(--pass);
+  color: var(--pass-text);
   padding: 0.5rem 0.95rem;
   border: 1px solid rgba(37, 99, 235, 0.35);
   border-radius: 999px;
@@ -224,7 +242,7 @@
   transition: color 0.25s var(--ease-out), border-color 0.25s var(--ease-out);
 }
 .nav__menu-close:hover {
-  color: var(--pass);
+  color: var(--pass-text);
   border-color: var(--pass);
 }
 .nav__menu-links {
@@ -246,12 +264,12 @@
 }
 .nav__menu-link:hover,
 .nav__menu-link:active {
-  color: var(--pass);
+  color: var(--pass-text);
   transform: translateX(8px);
 }
 .nav__menu-idx {
   font-size: 0.82rem;
-  color: var(--pass);
+  color: var(--pass-text);
   font-weight: 700;
 }
 .nav__menu-foot {
@@ -279,7 +297,7 @@
   transition: color 0.25s var(--ease-out), border-color 0.25s var(--ease-out);
 }
 .nav__menu-social:hover {
-  color: var(--pass);
+  color: var(--pass-text);
   border-color: rgba(37, 99, 235, 0.5);
 }
 

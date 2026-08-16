@@ -1,12 +1,14 @@
 import { SectionHeading } from "./ui/SectionHeading";
 import { Reveal } from "./ui/Reveal";
-import { profile, softSkills } from "../data/content";
+import { CountUp } from "./ui/CountUp";
+import { profile, softSkills, stats } from "../data/content";
 import "./About.css";
 
 const facts = [
-  { k: "role", v: "QA Engineer" },
-  { k: "based", v: "Colombo, Sri Lanka" },
+  { k: "role", v: `${profile.title} @ ${profile.company}` },
+  { k: "based", v: profile.location },
   { k: "studying", v: "BSc Computer Science · UCSC" },
+  { k: "certified", v: "ISTQB CTFL" },
   { k: "focus", v: "Automation + Manual QA" },
   { k: "status", v: profile.status },
 ];
@@ -36,6 +38,13 @@ export function About() {
               dev team. I care about the edge cases: the empty state, the slow network,
               the input nobody expected.
             </p>
+            <p>
+              I started at Coding Legends as a QA intern and now work there as a junior
+              developer on the QA side - which means I also build. Cadence and the Testing
+              101 bug tracker are both mine, shipped on Next.js and Supabase. Writing the
+              tools has made me a sharper tester: you test differently once you have had to
+              design the state machine a bug moves through.
+            </p>
 
             <div className="about__soft">
               {softSkills.map((s) => (
@@ -63,6 +72,21 @@ export function About() {
             </ul>
           </Reveal>
         </div>
+
+        {/* headline numbers - the coverage summary line of the whole page */}
+        <Reveal delay={0.08}>
+          <dl className="about__stats">
+            {stats.map((s) => (
+              <div key={s.label} className="about__stat">
+                <dt className="about__stat-value">
+                  <CountUp value={s.value} suffix={s.suffix} />
+                </dt>
+                <dd className="about__stat-label mono">{s.label}</dd>
+                <dd className="about__stat-note">{s.note}</dd>
+              </div>
+            ))}
+          </dl>
+        </Reveal>
       </div>
     </section>
   );

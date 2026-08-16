@@ -122,6 +122,23 @@
   line-height: 1.6;
   margin-top: 1rem;
 }
+.t101__strands {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.3rem;
+}
+.t101__strand {
+  font-size: 0.64rem;
+  color: var(--pass-bright);
+  background: var(--pass-glow);
+  border: 1px solid rgba(37, 99, 235, 0.28);
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+}
+
 .t101__cta {
   margin-top: 1.8rem;
 }

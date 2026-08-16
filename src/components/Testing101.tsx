@@ -162,6 +162,13 @@ export function Testing101() {
             Testing<span className="t101__name-accent"> 101</span>
           </SplitText>
           <p className="t101__tagline">{brand.tagline}</p>
+          <ul className="t101__strands">
+            {brand.strands.map((s) => (
+              <li key={s} className="t101__strand mono">
+                {s}
+              </li>
+            ))}
+          </ul>
           <a className="btn btn--primary t101__cta" href={brand.href} target="_blank" rel="noreferrer" data-cursor="follow">
             {brand.cta}
             <ArrowUpRight size={17} strokeWidth={2.2} />

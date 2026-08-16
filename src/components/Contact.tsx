@@ -10,7 +10,7 @@ import {
 import { Reveal } from "./ui/Reveal";
 import { SplitText } from "./ui/SplitText";
 import { Magnetic } from "./ui/Magnetic";
-import { profile } from "../data/content";
+import { profile, testSuite } from "../data/content";
 import "./Contact.css";
 
 export function Contact() {
@@ -91,8 +91,8 @@ export function Contact() {
             <span className="mono footer__name">{profile.name}</span>
           </div>
           <p className="footer__note mono">
-            <span className="footer__ok">✓ 6 passed</span> · built with React,
-            Three.js & Framer Motion
+            <span className="footer__ok">✓ {testSuite.length} passed</span> · built with
+            React, Three.js & Framer Motion
           </p>
           <motion.a
             href="#top"

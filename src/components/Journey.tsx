@@ -1,7 +1,7 @@
-import { GraduationCap, Users } from "lucide-react";
+import { GraduationCap, Quote, Users } from "lucide-react";
 import { SectionHeading } from "./ui/SectionHeading";
 import { Reveal } from "./ui/Reveal";
-import { education, leadership } from "../data/content";
+import { education, leadership, references } from "../data/content";
 import "./Journey.css";
 
 export function Journey() {
@@ -16,7 +16,7 @@ export function Journey() {
               Beyond the <em>test suite</em>
             </>
           }
-          lead="Where I'm learning, and where I lead - the context behind the engineer."
+          lead="Where I'm learning, where I lead, and who can vouch for it - the context behind the engineer."
         />
 
         <div className="journey__grid">
@@ -65,6 +65,25 @@ export function Journey() {
                 </Reveal>
               ))}
             </div>
+          </div>
+        </div>
+
+        {/* academic referees - names only; contact details stay on the résumé */}
+        <div className="journey__refs">
+          <h3 className="journey__col-title mono">
+            <Quote size={16} strokeWidth={2} /> references
+          </h3>
+          <div className="jr">
+            {references.map((r, i) => (
+              <Reveal key={r.name} delay={i * 0.08} className="jr__card">
+                <p className="jr__name">{r.name}</p>
+                <p className="jr__title">{r.title}</p>
+                <p className="jr__org mono">{r.org}</p>
+              </Reveal>
+            ))}
+            <p className="jr__note mono">
+              Contact details available on request, or on the résumé.
+            </p>
           </div>
         </div>
       </div>

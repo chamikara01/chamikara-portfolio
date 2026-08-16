@@ -18,7 +18,7 @@
   font-size: 0.74rem;
 }
 .contact__idx {
-  color: var(--pass);
+  color: var(--pass-text);
   font-weight: 700;
 }
 .contact__eyebrow b {
@@ -67,11 +67,11 @@
     gap 0.3s var(--ease-out);
 }
 .contact__email svg {
-  color: var(--pass);
+  color: var(--pass-text);
   transition: transform 0.3s var(--ease-out);
 }
 .contact__email:hover {
-  color: var(--pass);
+  color: var(--pass-text);
   border-color: rgba(37, 99, 235, 0.4);
   gap: 1rem;
 }
@@ -106,7 +106,7 @@
   transform: translateY(-2px);
 }
 .contact__pill--accent {
-  color: var(--pass);
+  color: var(--pass-text);
   border-color: rgba(37, 99, 235, 0.35);
   background: var(--pass-glow);
 }
@@ -152,7 +152,7 @@
   text-transform: none;
 }
 .footer__ok {
-  color: var(--pass);
+  color: var(--pass-text);
 }
 .footer__top {
   font-size: 0.7rem;
@@ -160,7 +160,7 @@
   letter-spacing: 0.08em;
 }
 .footer__top:hover {
-  color: var(--pass);
+  color: var(--pass-text);
 }
 
 @media (max-width: 620px) {

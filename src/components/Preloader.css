@@ -74,7 +74,7 @@
 }
 .pre__pct {
   margin-left: auto;
-  color: var(--pass);
+  color: var(--pass-text);
   font-size: 0.72rem;
   font-weight: 700;
 }
@@ -88,7 +88,7 @@
   color: var(--text);
 }
 .pre__prompt {
-  color: var(--pass);
+  color: var(--pass-text);
   margin-right: 0.5rem;
 }
 .pre__meta {
@@ -115,7 +115,7 @@
   flex: none;
   border-radius: 5px;
   background: var(--pass-glow);
-  color: var(--pass);
+  color: var(--pass-text);
 }
 .pre__spec {
   color: var(--text-dim);
@@ -149,10 +149,10 @@
   color: var(--text-dim);
 }
 .pre__summary b {
-  color: var(--pass);
+  color: var(--pass-text);
 }
 .pre__ready {
-  color: var(--pass);
+  color: var(--pass-text);
 }
 
 @media (max-width: 480px) {

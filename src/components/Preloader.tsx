@@ -30,8 +30,9 @@ export function Preloader({ onComplete }: { onComplete: () => void }) {
     }
 
     const timers: number[] = [];
-    const lineGap = 230;
-    const intro = 520;
+    // keep the whole intro under ~3s no matter how long the suite grows
+    const lineGap = 190;
+    const intro = 460;
 
     for (let i = 1; i <= total; i++) {
       timers.push(window.setTimeout(() => setRevealed(i), intro + i * lineGap));
